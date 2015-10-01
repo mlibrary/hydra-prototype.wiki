@@ -38,3 +38,6 @@ Finally, `Hydra::PCDM::ObjectBehavior` does define the relationship with attache
 Later.
 
 Direct containers require additional support in the model --- out of the box only `Hydra::PCDM::File` supports this, as it inherits from `ActiveFedora::File` which has the machinery for creating objects relative to a parent object.
+
+Having added the necessary code, turns out that direct containers don't automatically create the order proxies, and `ordered_:property` does not work.
+

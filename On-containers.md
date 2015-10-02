@@ -41,3 +41,6 @@ Direct containers require additional support in the model --- out of the box onl
 
 Having added the necessary code, turns out that direct containers don't automatically create the order proxies, and `ordered_:property` does not work.
 
+----
+
+https://github.com/elrayle/hydra-works-demo/wiki

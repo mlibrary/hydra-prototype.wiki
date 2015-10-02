@@ -1,0 +1,1 @@
+To research: LDP spec has guidance on **not re-using URIs** (see: [thread](https://groups.google.com/forum/#!topic/fedora-tech/syikHRq2eDk))

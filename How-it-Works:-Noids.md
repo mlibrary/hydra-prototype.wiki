@@ -35,8 +35,4 @@ specifies an initial constant string. For example, upon database creation, in th
 
 How do we mint in a distributed environment? Given that a custom minter can be plugged into the noid machinery.
 
-
-
-
-
-
+Is it worth exploring service-oriented prefixes? e.g. `mdr.x346f0157` and `asset.rx913p88g` and `dp.x346f3449` and `mpub.x346f032w`? (No preference.)

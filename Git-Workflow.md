@@ -15,4 +15,6 @@ Useful Resources:
 
 http://ndlib.github.io/practices/one-commit-per-pull-request/
 
+https://help.github.com/articles/closing-issues-via-commit-messages/
+
  

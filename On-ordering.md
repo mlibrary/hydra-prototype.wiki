@@ -26,7 +26,7 @@ Historically, an additional challenge is that it's complicated to construct SPAR
 
 Anyway, in Hydra, the practice is to flatten the relationship between objects (e.g. an object can have multiple member objects), and then use [link relations](http://www.iana.org/assignments/link-relations/link-relations.xhtml) to set up an alternative path: what is the *first* child member? Then from that, the *next*, etc. Hydra employes proxy objects here, to avoid tightly coupling an object and its members. This works great for book/pages, or item/works, etc. but might be overly complicated for *item has multiple authors*.
 
-# In Fedora...
+# Ordering in Fedora...
 
 Let's say you load the following set of triples into Fedora as the resource `/objects/mbook1`, specifying multiple authors for `dc:creator` using RDF Collections:
 
@@ -78,7 +78,7 @@ which creates:
 
 Note that you *have* to use the `rdf:_N` syntax; loading data marked up as `rdf:li` results in an unordered list.
 
-# Ordering and indirect containers
+# Ordering in indirect containers
 
 Indirect container properties (see: `aggregates :members`) also provides an ordered property (e.g. `ordered_members`) which creates order proxies in the http://www.iana.org/assignments/link-relations/ namespace.
 

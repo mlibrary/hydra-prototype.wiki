@@ -78,6 +78,24 @@ which creates:
 
 Note that you *have* to use the `rdf:_N` syntax; loading data marked up as `rdf:li` results in an unordered list.
 
+# Ordering in ActiveTriples/ActiveFedora
+
+If you decide to do this in your model:
+
+```ruby
+class BibliographicWork < ActiveFedora::Base
+  include Hydra::Works::GenericWorkBehavior
+  property :author, predicate: ::RDF::DC.creator, multiple: true
+```
+
+and then in your code:
+
+```ruby
+work.author = [ 'Poe, Edgar Allan', 'Bradbury, Ray' ]
+```
+
+What's actually persisted is the not-guaranteed-to-be-in-any-order multiple values for `dc:creator` (in my test, the authors end up sorted as *Bradbury, Poe*).
+
 # Ordering in indirect containers
 
 Indirect container properties (see: `aggregates :members`) also provides an ordered property (e.g. `ordered_members`) which creates order proxies in the http://www.iana.org/assignments/link-relations/ namespace.

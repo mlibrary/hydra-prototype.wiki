@@ -1,6 +1,6 @@
 # Ordering in RDF
 
-As a pure graph oriented formalism, RDF offers no predefined possibility (besides the disputed Bag mechanism) to express order. In the remainder of this article we present several possibilities to express order in RDF ([1](#1)).
+As a pure graph oriented formalism, RDF offers no predefined possibility (besides the disputed Bag mechanism) to express order. In the remainder of this article we present several possibilities to express order in RDF <sup>[1](#1)</sup>.
 
 # READ AT YOUR PERIL --- HALF BAKED THOUGHTS FOLLOW
 

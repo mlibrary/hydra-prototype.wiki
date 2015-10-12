@@ -26,6 +26,28 @@ Historically, an additional challenge is that it's complicated to construct SPAR
 
 Anyway, in Hydra, the practice is to flatten the relationship between objects (e.g. an object can have multiple member objects), and then use [link relations](http://www.iana.org/assignments/link-relations/link-relations.xhtml) to set up an alternative path: what is the *first* child member? Then from that, the *next*, etc. Hydra employes proxy objects here, to avoid tightly coupling an object and its members. This works great for book/pages, or item/works, etc. but might be overly complicated for *item has multiple authors*.
 
+# In Fedora...
+
+Let's say you load the following set of triples into Fedora as the resource `/objects/mbook1`, specifying multiple authors for `dc:creator`:
+
+```rdf
+<> a <http://pcdm.org/models#Object>,
+     <http://projecthydra.org/works/models#GenericWork>;
+   <http://purl.org/dc/terms/title> "The Murders in the Rue Morgue";
+   <http://purl.org/dc/terms/creator> ( "Poe, Edgar Allan" "Bradbury, Ray" );
+   <info:fedora/fedora-system:def/model#hasModel> "BibliographicWork" .
+```
+
+Fedora parses that to give `dc:creator` a value of the resource `/.well-known/genid/6b8f40d1-5838-4015-9313-2a5baed4f939`, which has 
+
+- `rdf:first` resolving to `Poe, Edgar Allan`
+- `rdf:rest` resolving to `/.well-known/genid/4ff4b71d-d175-44a6-8132-c88ff69e88bd`
+
+`/.well-known/genid/4ff4b71d-d175-44a6-8132-c88ff69e88bd` then has 
+
+- `rdf:first` of `Bradbury, Ray`
+- `rdf:rest` of `rdf:nil`
+
 # READ AT YOUR PERIL --- HALF BAKED THOUGHTS FOLLOW
 
 Indirect container properties (see: `aggregates :members`) also provides an ordered property (e.g. `ordered_members`) which creates order proxies in the http://www.iana.org/assignments/link-relations/ namespace.

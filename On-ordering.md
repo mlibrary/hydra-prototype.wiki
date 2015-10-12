@@ -1,3 +1,7 @@
+# Ordering in RDF
+
+As a pure graph oriented formalism, RDF offers no predefined possibility (besides the disputed Bag mechanism) to express order. In the remainder of this article we present several possibilities to express order in RDF [1](#1).
+
 # READ AT YOUR PERIL --- HALF BAKED THOUGHTS FOLLOW
 
 Indirect container properties (see: `aggregates :members`) also provides an ordered property (e.g. `ordered_members`) which creates order proxies in the http://www.iana.org/assignments/link-relations/ namespace.
@@ -10,3 +14,6 @@ Of note is that this doesn't seem to discriminate between *which container* is u
 
 This implies that a `pcdm:Object` can only support *one* ordered relationship. (RDF has always been lousy with ordered sequences, so I don't know how much this matters.)
 
+----
+
+<a name="#1" href="http://infolab.stanford.edu/~stefan/daml/order.html">Representing Order in RDF</a>

@@ -1,4 +1,4 @@
-# Ordering in RDF
+## Ordering in RDF
 
 As a pure graph oriented formalism, RDF offers no predefined possibility (besides the disputed Bag mechanism) to express order <sup>[1](#1)</sup>. This article then walked through *eight* approaches to representing an ordered list of relationships. Part of what makes this *interesting* is that you can *write* an ordered sequence, but the actual representation doesn't look anything like the original RDF. For example:
 
@@ -26,7 +26,7 @@ Historically, an additional challenge is that it's complicated to construct SPAR
 
 Anyway, in Hydra, the practice is to flatten the relationship between objects (e.g. an object can have multiple member objects), and then use [link relations](http://www.iana.org/assignments/link-relations/link-relations.xhtml) to set up an alternative path: what is the *first* child member? Then from that, the *next*, etc. Hydra employes proxy objects here, to avoid tightly coupling an object and its members. This works great for book/pages, or item/works, etc. but might be overly complicated for *item has multiple authors*.
 
-# Ordering in Fedora...
+## Ordering in Fedora...
 
 Let's say you load the following set of triples into Fedora as the resource `/objects/mbook1`, specifying multiple authors for `dc:creator` using RDF Collections:
 
@@ -78,7 +78,7 @@ which creates:
 
 Note that you *have* to use the `rdf:_N` syntax; loading data marked up as `rdf:li` results in an unordered list.
 
-# Ordering in ActiveTriples/ActiveFedora
+## Ordering in ActiveTriples/ActiveFedora
 
 If you decide to do this in your model:
 
@@ -96,7 +96,7 @@ work.author = [ 'Poe, Edgar Allan', 'Bradbury, Ray' ]
 
 What's actually persisted is the not-guaranteed-to-be-in-any-order multiple values for `dc:creator` (in my test, the authors end up sorted as *Bradbury, Poe*).
 
-# Ordering in indirect containers
+## Ordering in indirect containers
 
 Indirect container properties (see: `aggregates :members`) also provides an ordered property (e.g. `ordered_members`) which creates order proxies in the http://www.iana.org/assignments/link-relations/ namespace.
 

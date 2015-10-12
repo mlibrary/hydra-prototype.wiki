@@ -28,7 +28,7 @@ Anyway, in Hydra, the practice is to flatten the relationship between objects (e
 
 # In Fedora...
 
-Let's say you load the following set of triples into Fedora as the resource `/objects/mbook1`, specifying multiple authors for `dc:creator`:
+Let's say you load the following set of triples into Fedora as the resource `/objects/mbook1`, specifying multiple authors for `dc:creator` using RDF Collections:
 
 ```rdf
 <> a <http://pcdm.org/models#Object>,
@@ -52,7 +52,33 @@ Fedora parses that into the object graph:
 
 When `</objects/mbook1>` is fetched (via REST), the response includes the anonymous properties that make up the "collection" of authors.
 
-# READ AT YOUR PERIL --- HALF BAKED THOUGHTS FOLLOW
+If you use `rdf:Seq`, you load 
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+<> a <http://pcdm.org/models#Object>,
+     <http://projecthydra.org/works/models#GenericWork>;
+   <http://purl.org/dc/terms/title> "The Pit and the Pendulum";
+   <http://purl.org/dc/terms/creator> [
+    a rdf:Set;
+    rdf:_1 "Poe, Edgar Allan";
+    rdf:_2 "Bradbury, Ray"
+   ];
+   <info:fedora/fedora-system:def/model#hasModel> "BibliographicWork" .
+```
+
+which creates:
+
+- `</objects/mbook2>`
+  - `dc:title`: "The Pit and the Pendulum"
+  - `dc:creator`: `<.well-known/genid/0e8da192-9c00-4b02-9886-db02a0a96a29>`
+- `<.well-known/genid/0e8da192-9c00-4b02-9886-db02a0a96a29>`
+  - `rdf:_1`: "Poe, Edgar Allan"
+  - `rdf:_2`: "Bradbury, Ray"
+
+Note that you *have* to use the `rdf:_N` syntax; loading data marked up as `rdf:li` results in an unordered list.
+
+# Ordering and indirect containers
 
 Indirect container properties (see: `aggregates :members`) also provides an ordered property (e.g. `ordered_members`) which creates order proxies in the http://www.iana.org/assignments/link-relations/ namespace.
 

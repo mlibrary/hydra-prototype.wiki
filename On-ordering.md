@@ -1,6 +1,28 @@
 # Ordering in RDF
 
-As a pure graph oriented formalism, RDF offers no predefined possibility (besides the disputed Bag mechanism) to express order. In the remainder of this article we present several possibilities to express order in RDF <sup>[1](#1)</sup>.
+As a pure graph oriented formalism, RDF offers no predefined possibility (besides the disputed Bag mechanism) to express order <sup>[1](#1)</sup>. This article then walked through *eight* approaches to representing an ordered list of relationships. Part of what makes this *interesting* is that you can *write* an ordered sequence, but the actual representation doesn't look anything like the original RDF. For example:
+
+```xml
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Seq rdf:about="http://example.org/favourite-fruit">
+    <rdf:li rdf:resource="http://example.org/banana"/>
+    <rdf:li rdf:resource="http://example.org/apple"/>
+    <rdf:li rdf:resource="http://example.org/pear"/>
+  </rdf:Seq>
+</rdf:RDF>
+```
+
+becomes
+
+```rdf
+<http://example.org/favourite-fruit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .
+<http://example.org/favourite-fruit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://example.org/banana> .
+<http://example.org/favourite-fruit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> <http://example.org/apple> .
+<http://example.org/favourite-fruit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> <http://example.org/pear> .
+```
+
+Historically, an additional challenge is that it's complicated to construct SPARQL queries to work with scenarios where you may or may not have a sequence of items. Unlike, say, XPath, where queries can handily work across multiple axis. Does this issue matter for our use of Fedora?
 
 # READ AT YOUR PERIL --- HALF BAKED THOUGHTS FOLLOW
 

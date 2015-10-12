@@ -38,15 +38,19 @@ Let's say you load the following set of triples into Fedora as the resource `/ob
    <info:fedora/fedora-system:def/model#hasModel> "BibliographicWork" .
 ```
 
-Fedora parses that to give `dc:creator` a value of the resource `/.well-known/genid/6b8f40d1-5838-4015-9313-2a5baed4f939`, which has 
+Fedora parses that into the object graph:
 
-- `rdf:first` resolving to `Poe, Edgar Allan`
-- `rdf:rest` resolving to `/.well-known/genid/4ff4b71d-d175-44a6-8132-c88ff69e88bd`
+- `</objects/mbook1>`
+  - `dc:title`: "The Murders in the Rue Morgue"
+  - `dc:creator`: `<.well-known/genid/6b8f40d1-5838-4015-9313-2a5baed4f939>`
+- `<.well-known/genid/6b8f40d1-5838-4015-9313-2a5baed4f939>`
+  - `rdf:first`: "Poe, Edgar Allan"
+  - `rdf:rest`: `</.well-known/genid/4ff4b71d-d175-44a6-8132-c88ff69e88bd>`
+- `</.well-known/genid/4ff4b71d-d175-44a6-8132-c88ff69e88bd>`
+  - `rdf:first`: "Bradbury, Ray"
+  - `rdf:rest`: `rdf:nil`
 
-`/.well-known/genid/4ff4b71d-d175-44a6-8132-c88ff69e88bd` then has 
-
-- `rdf:first` of `Bradbury, Ray`
-- `rdf:rest` of `rdf:nil`
+When `</objects/mbook1>` is fetched (via REST), the response includes the anonymous properties that make up the "collection" of authors.
 
 # READ AT YOUR PERIL --- HALF BAKED THOUGHTS FOLLOW
 

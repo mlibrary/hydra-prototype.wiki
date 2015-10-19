@@ -8,5 +8,6 @@ From your desktop
 
 ### Rails and Gemfiles
 
+https://github.com/sagarmred/awesome-rails-learning
 
 ### Github collaboration

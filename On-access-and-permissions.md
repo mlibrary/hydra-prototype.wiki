@@ -10,7 +10,19 @@ An object in the repository (`qb98mf449`) gets assigned one or more `Hydra::Acce
 @prefix fedora: <http://fedora.info/definitions/v4/repository#> .
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
 
-<http://127.0.0.1:8983/fedora/rest/njaffer-dev/46/35/f8/50/4635f850-afe2-47b8-a787-3ff12916fecf> a ldp:RDFSource , ldp:Container , <http://www.jcp.org/jcr/nt/1.0folder> , <http://www.jcp.org/jcr/nt/1.0hierarchyNode> , <http://www.jcp.org/jcr/nt/1.0base> , <http://www.jcp.org/jcr/mix/1.0created> , fedora:Container , fedora:Resource , fedora:Resource , <http://www.jcp.org/jcr/mix/1.0created> , <http://www.jcp.org/jcr/mix/1.0lastModified> , <http://www.jcp.org/jcr/mix/1.0referenceable> ;
+<http://127.0.0.1:8983/fedora/rest/njaffer-dev/46/35/f8/50/4635f850-afe2-47b8-a787-3ff12916fecf> 
+   a ldp:RDFSource , 
+     ldp:Container , 
+     <http://www.jcp.org/jcr/nt/1.0folder> , 
+     <http://www.jcp.org/jcr/nt/1.0hierarchyNode> , 
+     <http://www.jcp.org/jcr/nt/1.0base> , 
+     <http://www.jcp.org/jcr/mix/1.0created> , 
+     fedora:Container , 
+     fedora:Resource , 
+     fedora:Resource , 
+     <http://www.jcp.org/jcr/mix/1.0created> , 
+     <http://www.jcp.org/jcr/mix/1.0lastModified> , 
+     <http://www.jcp.org/jcr/mix/1.0referenceable> ;
 	ns008:accessTo <http://127.0.0.1:8983/fedora/rest/njaffer-dev/qb/98/mf/44/qb98mf449> ;
 	fedora:lastModifiedBy "bypassAdmin"^^<http://www.w3.org/2001/XMLSchema#string> ;
 	fedora:createdBy "bypassAdmin"^^<http://www.w3.org/2001/XMLSchema#string> ;
@@ -24,3 +36,44 @@ An object in the repository (`qb98mf449`) gets assigned one or more `Hydra::Acce
 	fedora:writable "true"^^<http://www.w3.org/2001/XMLSchema#boolean> ;
 	fedora:hasParent <http://127.0.0.1:8983/fedora/rest/njaffer-dev> .
 ```
+
+tl;dr: 
+
+- `accessTo` points to the collection/work
+- `agent` defines either the user or the group governed by this permission
+- `mode` defines the action being permitted
+
+The Permissions document gets indexed in Solr as
+
+```javascript
+{
+        "system_create_dtsi": "2015-10-28T17:04:42Z",
+        "system_modified_dtsi": "2015-10-28T17:04:42Z",
+        "active_fedora_model_ssi": "Hydra::AccessControls::Permission",
+        "has_model_ssim": [
+          "Hydra::AccessControls::Permission"
+        ],
+        "id": "4635f850-afe2-47b8-a787-3ff12916fecf",
+        "object_profile_ssm": [
+          "{\"id\":\"4635f850-afe2-47b8-a787-3ff12916fecf\",\"mode\":[{\"id\":\"http://www.w3.org/ns/auth/acl#Write\"}],\"agent\":[{\"id\":\"http://projecthydra.org/ns/auth/person#roger@umich.edu\"}],\"access_to_id\":\"qb98mf449\"}"
+        ],
+        "accessTo_ssim": [
+          "qb98mf449"
+        ],
+        "_version_": 1516295299110273000,
+        "timestamp": "2015-10-28T17:04:42.848Z",
+        "score": 1
+      }
+```
+
+And the collection/work also gets the aggregated version of this data incorporated into this Solr document:
+
+```javascript
+#...
+"edit_access_person_ssim": [
+          "roger@umich.edu"
+        ],
+#...
+```
+
+

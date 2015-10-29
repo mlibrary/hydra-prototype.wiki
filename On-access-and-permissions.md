@@ -76,4 +76,16 @@ And the collection/work also gets the aggregated version of this data incorporat
 #...
 ```
 
+Given an object `obj`:
+
+```ruby
+# assign users who can edit this object; can this use User objects?
+> obj.edit_users = [ 'harry@hogwarts.edu', 'hermione@hogwarts.edu' ]
+> obj.save
+> obj.permissions =>
+[<Hydra::AccessControls::Permission id: 4635f850-afe2-47b8-a787-3ff12916fecf agent: "http://projecthydra.org/ns/auth/person#harry@hogwarts.edu" mode: "http://www.w3.org/ns/auth/acl#Write" access_to: "qb98mf449">, <Hydra::AccessControls::Permission id: 7f96f26a-c4a2-4b5c-8ec0-183d6b3cb430 agent: "http://projecthydra.org/ns/auth/person#hermione@hogwarts.edu" mode: "http://www.w3.org/ns/auth/acl#Write" access_to: "qb98mf449">]
+```
+
+
+
 

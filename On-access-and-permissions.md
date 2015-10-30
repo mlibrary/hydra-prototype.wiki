@@ -1,5 +1,7 @@
 # WORK IN PROGRESS
 
+## Access and Permissions in Hydra
+
 An object in the repository (`qb98mf449`) gets assigned one or more `Hydra::AccessControls::Permission` (`4635f850-afe2-47b8-a787-3ff12916fecf`), which has this RDF:
 
 ```rdf
@@ -89,6 +91,49 @@ Given an object `obj`:
 ]
 ```
 
+## Access Policies in Hydra
 
+(These are described in Project Hydra as a way to define permissions by *collection*, in that all the objects in a collection could share the same access policy. Objects can only be linked to *one* policy, and that policy would have to describe the possible CRUD permissions for the collection and its works.)
+
+## Indexed Permissions
+
+By default, Hydra indexes whether a user or group has 
+
+- discover access
+- read access
+- edit access
+
+These are used for testing access via `cancancan` and when presenting results via Blacklight.
+
+## Setting Permissions
+
+Given an object `obj`, the simple out-of-the-box approach is to assign one of the permission arrays to a list of **usernames** or **user objects**: `obj.edit_users = [ @user ]` or `obj.edit_users = [ 'bjensen@umich.edu' ]`.
+
+So say you're working on a form that the admin will use to lock a collection to its managers:
+
+```ruby
+> managers_groups = [ 'bentley.photographers' ]
+> managers_users = [ 'bhl@umich.edu' ]
+> collection.edit_users = managers_users
+> collection.edit_groups = managers_groups
+> collection.save
+```
+
+## Prototyping
+
+- extend `Collection` to have multi-valued lists for
+  - `depositors_access`
+  - `default_read_access` - if this is empty, MHydra will assume "public" (Hydra's version of DSpace's Anonymous)
+     - (do we need to specify "public"?)
+- update `ability.rb` 
+  - use `[Hydra::Ability](https://github.com/projecthydra/hydra-head/blob/master/hydra-access-controls/lib/hydra/ability.rb)` as guide for parameterized `cancancan` tests
+  - e.g. `can :deposit, Collection, Work do |collection, obj|`
+  - ability logic would
+    - load the collection in Solr (for performance)
+    - test whether `current_user` and `current_user.groups` is in the `depositors_access` array
+- set the default permissions on work and files as they're created in the collection
+  - `read` and `discover` should be simple, most of the time
+  - otherwise, it's the `current_user` and the managers of the collection
+    - "managers of the collection" is probably the equivalent of `collection.edit_users`
 
 

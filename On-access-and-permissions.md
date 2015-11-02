@@ -126,7 +126,7 @@ So say you're working on a form that the admin will use to lock a collection to 
   - `default_read_access` - if this is empty, MHydra will assume "public" (Hydra's version of DSpace's Anonymous)
      - the anonymous user has the groups `public` --- so `xx_groups` need to be set to `[ public ]`
 - update `ability.rb` 
-  - use `[Hydra::Ability](https://github.com/projecthydra/hydra-head/blob/master/hydra-access-controls/lib/hydra/ability.rb)` as guide for parameterized `cancancan` tests
+  - use [`Hydra::Ability`](https://github.com/projecthydra/hydra-head/blob/master/hydra-access-controls/lib/hydra/ability.rb) as guide for parameterized `cancancan` tests
   - e.g. `can :deposit, Collection, Work do |collection, obj|`
   - ability logic would
     - load the collection in Solr (for performance)

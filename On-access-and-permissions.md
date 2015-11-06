@@ -135,7 +135,7 @@ So say you're working on a form that the admin will use to lock a collection to 
   - use [`Hydra::Ability`](https://github.com/projecthydra/hydra-head/blob/master/hydra-access-controls/lib/hydra/ability.rb) as guide for parameterized `cancancan` tests
   - e.g. `can :deposit, Collection, Work do |collection, obj|`
   - ability logic would 
-    - load the object **from Fedora** (for now)
+    - load the Collection **from Fedora** (for now)
     - test whether `current_user` is in `deposit_users` or `current_user.groups` is in `deposit_groups`
 - set the default permissions on work and files as they're created in the collection
   - `read` and `discover` should be simple, most of the time

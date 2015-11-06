@@ -121,20 +121,25 @@ So say you're working on a form that the admin will use to lock a collection to 
 
 ## Prototyping
 
-- extend `Collection` to have multi-valued lists for
-  - `depositors_access`
+- define `Deposit` mode for WebACL (extends http://www.w3.org/ns/auth/acl#Access)
+- define `Manage` mode for WebACL
+- define `DefaultReadAccess` mode for WebACL
+- extend `Collection`
+  - `deposit_users`
+  - `deposit_groups`
+  - `manage_users`
+  - `manage_groups`
   - `default_read_access` - if this is empty, MHydra will assume "public" (Hydra's version of DSpace's Anonymous)
      - the anonymous user has the groups `public` --- so `xx_groups` need to be set to `[ public ]`
-- update `ability.rb` 
+- update `ability.rb`
   - use [`Hydra::Ability`](https://github.com/projecthydra/hydra-head/blob/master/hydra-access-controls/lib/hydra/ability.rb) as guide for parameterized `cancancan` tests
   - e.g. `can :deposit, Collection, Work do |collection, obj|`
-  - ability logic would
-    - load the collection in Solr (for performance)
-    - test whether `current_user` and `current_user.groups` is in the `depositors_access` array
+  - ability logic would 
+    - load the object **from Fedora** (for now)
+    - test whether `current_user` is in `deposit_users` or `current_user.groups` is in `deposit_groups`
 - set the default permissions on work and files as they're created in the collection
   - `read` and `discover` should be simple, most of the time
-  - otherwise, it's the `current_user` and the managers of the collection
-    - "managers of the collection" is probably the equivalent of `collection.edit_users`
+  - `edit` should be the `current_user` and the managers of the collection
 
 
 ## WebACL

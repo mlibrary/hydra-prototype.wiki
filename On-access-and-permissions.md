@@ -176,3 +176,5 @@ Access modes:
     <td/>
   </tr>
 </table>
+
+Application can define custom modes/usage, e.g. `hydra:Discover`: `hydra-access-controls-9.3.0/app/vocabularies/hydra/acl.rb`

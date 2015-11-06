@@ -137,3 +137,42 @@ So say you're working on a form that the admin will use to lock a collection to 
     - "managers of the collection" is probably the equivalent of `collection.edit_users`
 
 
+## WebACL
+
+See: http://www.w3.org/wiki/WebAccessControl and http://www.umich.edu/~roger/acl.rdf.xml
+
+Access modes:
+
+<table>
+  <tr>
+    <td>access</td>
+    <td>Any kind of access to a resource. Don't use this, use R W and RW</td>
+  </tr>
+  <tr>
+    <td>append</td>
+    <td>Append accesses are specific write access which only add information, and do not remove information.
+    For text files, for example, append access allows bytes to be added onto the end of the file.
+    For RDF graphs, Append access allows adds triples to the graph but does not remove any.
+    Append access is useful for dropbox functionality.
+    Dropbox can be used for link notification, which the information added is a notification
+    that a some link has been made elsewhere relevant to the given resource.
+    </td>
+  </tr>
+  <tr>
+    <td>authorization</td>
+    <td>An element of access control,
+    allowing agent to agents access of some kind to resources or classes of resources</td>
+  </tr>
+  <tr>
+    <td>control</td>
+    <td>Allows read/write access to the ACL for the resource(s)</td>
+  </tr>
+  <tr>
+    <td>read</td>
+    <td>The class of read operations</td>
+  </tr>
+  <tr>
+    <td>write</td>
+    <td/>
+  </tr>
+</table>

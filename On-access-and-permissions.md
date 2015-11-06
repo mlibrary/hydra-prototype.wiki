@@ -177,4 +177,4 @@ Access modes:
   </tr>
 </table>
 
-Application can define custom modes/usage, e.g. `hydra:Discover`: `hydra-access-controls-9.3.0/app/vocabularies/hydra/acl.rb`
+Application can define custom modes/usage, e.g. `hydra:Discover`: see: https://github.com/projecthydra/hydra-head/blob/master/hydra-access-controls/app/vocabularies/hydra/acl.rb

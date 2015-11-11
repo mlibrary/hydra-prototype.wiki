@@ -42,3 +42,7 @@ This page tries to summarize the access permutations that you can encounter in D
 | `update`    | x     | x      | x     |         |        |         | x          | x    |
 | `delete`    | x     |        |       |         |        |         |            |      |
 | `discover`  |       |        |       | x       | x      | x       | x          | x    |
+
+----
+
+These tables put together with [Table Editor](http://truben.no/table/); you can import the `<table>` HTML for editing.

@@ -9,7 +9,7 @@ This page tries to summarize the access permutations that you can encounter in D
 - the tables list **action/mode** vertically, and possibly valid **role/permission** horizontally
   - e.g. an `x` in a column for the `deposit` row means that role (e.g. `DEPOSIT`) resolves as `true` for `can(:deposit, current_user)`
 - the `[GROUP]` column means a "group of users/groups" that is defined external to MHydra
-- `UM USER` and `ANONYMOUS` are `AccessProfile` objects that only define `read` permissions
+- `UM USER` and `PUBLIC` are `AccessProfile` objects that only define `read` permissions
 - `COLLECTION` or `ITEM` means that the object could be governed by the collection or item
 
 *(PLEASE suggest better ways to explain these permutations! :confused:)*

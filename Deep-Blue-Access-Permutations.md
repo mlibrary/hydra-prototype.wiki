@@ -1,0 +1,43 @@
+Revelation: `AccessPolicy` is just an object with permissions, and technically *any* object with permissions can govern other objects (e.g. `Item` can be governed by `Collection`, or `File` by `Item`).
+
+Keep in mind: the policy-aware `ability.rb` approach is to **first check the resource for a permission** and **then the policy**. This is designed so that a `Collection` can define which users/groups have `read` permissions, and an `Item` governed by that `Collection` would automatically inherit those readers. The `Item` can then have its own permissions for `edit`, in addition to the `Collection`.
+
+The problem? The Deep Blue model skews toward **open collections** and **restricted files**: users would fail the file-read-permission-check but pass the collection-read-permission-check. :broken_heart: 
+
+This page tries to summarize the access permutations that you can encounter in Deep Blue:
+
+- the tables list **action/mode** vertically, and possibly valid **role/permission** horizontally
+  - e.g. `deposit` means that you are in the permissions for this collection with a `Deposit` mode
+- the `[GROUP]` column means a "group of users/groups" that is defined external to MHydra
+- `UM USER` and `ANONYMOUS` are `AccessProfile` objects that only define `read` permissions
+- `COLLECTION` or `ITEM` means that the object could be governed by the collection or item
+
+*(PLEASE suggest better ways to explain these permutations! :confused:)*
+
+`Collection`:
+
+| ACTION/MODE | ADMIN | MANAGE | DEPOSIT | UM USER | PUBLIC | [GROUP] |
+| ----------- | ----- | ------ | ------- | ------- | ------ | ------- |
+| create      | x     |        |         |         |        |         |
+| read        |       |        |         | x       | x      | x       |
+| update      | x     | x      |         |         |        |         |
+| delete      | x     |        |         |         |        |         |
+| deposit     |       | x      | x       |         |        |         |
+
+`Item`:
+
+| ACTION/MODE | ADMIN | MANAGE | OWNER | UM USER | PUBLIC | [GROUP] | COLLECTION |
+| ----------- | ----- | ------ | ----- | ------- | ------ | ------- | ---------- |
+| read        |       |        | x     | x       | x      | x       | x          |
+| update      | x     | x      | x     |         |        |         | x          |
+| delete      | x     |        |       |         |        |         | x          |
+| upload      |       |        | x     |         |        |         | x          |
+
+`Bitstream/FileSet`:
+
+| ACTION/MODE | ADMIN | MANAGE | OWNER | UM USER | PUBLIC | [GROUP] | COLLECTION | ITEM |
+| ----------- | ----- | ------ | ----- | ------- | ------ | ------- | ---------- | ---- |
+| `read`      |       |        | x     | x       | x      | x       | x          | x    |
+| `update`    | x     | x      | x     |         |        |         | x          | x    |
+| `delete`    | x     |        |       |         |        |         |            |      |
+| `discover`  |       |        |       | x       | x      | x       | x          | x    |

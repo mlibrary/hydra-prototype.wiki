@@ -11,6 +11,7 @@ This page tries to summarize the access permutations that you can encounter in D
 - the `[GROUP]` column means a "group of users/groups" that is defined external to MHydra
 - `UM USER` and `PUBLIC` are `AccessProfile` objects that only define `read` permissions
 - `COLLECTION` or `ITEM` means that the object could be governed by the collection or item
+- since there's a theoretical cost for defining an ACL, the table tries to only mark the likely unique possibilities per action
 
 *(PLEASE suggest better ways to explain these permutations! :confused:)*
 

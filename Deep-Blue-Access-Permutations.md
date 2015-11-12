@@ -46,3 +46,18 @@ This page tries to summarize the access permutations that you can encounter in D
 ----
 
 These tables put together with [Table Editor](http://truben.no/table/); you can import the `<table>` HTML for editing.
+
+## TL;DR - PLANNING IMPLEMENTATION
+
+**SPECIFY LISTS OF USERS/GROUPS FOR EVERY OBJECT.** We suspect that this is not scalable (because every `Hydra::AccessControls::Permission` gets indexed in Solr, and every user/group gets its own `Permission` object), but we can definitely develop/prototype far with this approach.
+
+**IMPLEMENT DSPACE'S STRATEGY OF CREATING GROUPS FOR ALL PERMISSIONS.** Every time you elect to deviate from `ANONYMOUS`, DSpace creates a group based on the collection + permission (e.g. `GROUP_38_ADMIN`). MHydra could similarly use `AdminPolicy` objects for typical read/discover access (`public`, `UM User`, etc), and then create "local" groups in its RDBMS to manage exceptions.
+
+(An MHydra `User` would be pulling in groups from the local RDBMS, MCommunity, and whatever virtual groups we divine from the request --- *in the library*, *UM User*, etc.)
+
+**BUILD A DIFFERENT PERMISSIONS ENGINE.** One that's designed around the kind of curated management/access/discovery that LIT has done --- not just in Deep Blue, but with DLPS. One designed to handle our use case where the `Collection and `Item` have more permissive access than the `File`.
+
+This would have to be spec'ed out. And I don't think it precludes the permission-proliferation-issue.
+
+
+

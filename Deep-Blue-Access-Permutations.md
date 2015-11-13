@@ -59,5 +59,16 @@ These tables put together with [Table Editor](http://truben.no/table/); you can 
 
 This would have to be spec'ed out. And I don't think it precludes the permission-proliferation-issue.
 
+## ON CURATION CONCERNS ACCESS RIGHTS
+
+Out of the box:
+
+| Access Rights Label         | read_groups value                |
+| --------------------------- | -------------------------------- |
+| Open Access                 | public                           |
+| MLibrary (e.g. Institution) | registered (e.g. user logged in) |
+| Private                     | (none)                           |
+
+
 
 

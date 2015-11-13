@@ -55,7 +55,7 @@ These tables put together with [Table Editor](http://truben.no/table/); you can 
 
 (An MHydra `User` would be pulling in groups from the local RDBMS, MCommunity, and whatever virtual groups we divine from the request --- *in the library*, *UM User*, etc.)
 
-**BUILD A DIFFERENT PERMISSIONS ENGINE.** One that's designed around the kind of curated management/access/discovery that LIT has done --- not just in Deep Blue, but with DLPS. One designed to handle our use case where the `Collection and `Item` have more permissive access than the `File`.
+**BUILD A DIFFERENT PERMISSIONS ENGINE.** One that's designed around the kind of curated management/access/discovery that LIT has done --- not just in Deep Blue, but with DLPS. One designed to handle our use case where the `Collection` and `Item` have more permissive access than the `File`.
 
 This would have to be spec'ed out. And I don't think it precludes the permission-proliferation-issue.
 

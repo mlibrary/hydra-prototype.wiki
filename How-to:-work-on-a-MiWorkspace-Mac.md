@@ -55,7 +55,7 @@ $ git checkout git@github.com:mlibrary/hydra-prototype.git
 $ cd hydra-prototype
 $ bundle install --path=.bundle
 $ echo 'export FEDORA_URL=http://127.0.0.1:8983/fedora/rest' >> .bundle/env
-$ echo 'export SOLR_URL=http://localhost:8983/solr' >> .bundle/env
+$ echo 'export SOLR_URL=http://localhost:8983/solr/development' >> .bundle/env
 ```
 
 That `env` file sets up the environment variables that override the default hydra-prototype config. To load them in the environment:

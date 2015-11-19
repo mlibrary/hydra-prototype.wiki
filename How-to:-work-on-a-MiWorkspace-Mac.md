@@ -46,7 +46,7 @@ $ cd $HOME/work
 $ rbenv local 2.2.3 # whatever you installed
 ```
 
-First you'll want a local Jetty service; I just used the [Dive into Hydra](https://github.com/projecthydra/hydra/wiki/Lesson---generate-a-rails-application) app to set one up to where you can do the `bundle exec rake jetty:start`.
+First you'll want a local Jetty service; I just used the [Dive into Hydra](https://github.com/projecthydra/hydra/wiki/Lesson---generate-a-rails-application) app to set one up to where you can do the `bundle exec rake jetty:start`. **OR SEE BELOW**.
 
 To work with hydra-prototype:
 
@@ -66,7 +66,51 @@ $ . .bundle/env
 
 Because it's in `.bundle`, it's ignored by git, and doesn't clutter up anyone else's configuration.
 
+## Configuring a jetty app
 
+```bash
+$ rails new jettyapp --skip-bundle
+```
+
+Then edit the `Gemfile` and add:
+
+```ruby
+gem 'curation_concerns', :git => 'git://github.com/projecthydra-labs/curation_concerns'
+
+gem 'puma'
+gem 'pry-rails'
+gem 'slim-rails'
+
+# Preemptively require gems so that rails generate hydra:install will complete.
+#   This is a vendorized gems issue with Bundle.with_clean_env
+gem 'orm_adapter'
+gem 'responders'
+gem 'warden'
+gem 'devise'
+gem 'devise-guests', '~> 0.3'
+gem 'bcrypt'
+gem 'thread_safe'
+
+group :development, :test do
+  gem 'rspec-rails'
+  gem 'jettywrapper'
+end
+```
+
+Then 
+
+```bash
+$ cd jettyapp
+$ bundle install --path=.bundle
+$ bundle exec rails g hydra:jetty
+$ bundle exec rake curation_concerns:jetty:config
+```
+
+And now you can run the dev jetty:
+
+```bash
+$ bundle exec rake jetty:start
+```
 
 
 

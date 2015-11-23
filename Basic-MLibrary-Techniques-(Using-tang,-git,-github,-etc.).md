@@ -10,4 +10,8 @@ From your desktop
 
 https://github.com/sagarmred/awesome-rails-learning
 
+http://best-ruby.com
+
+> This repository aims to help everyone to write a more idiomatic, clean and tricky ruby code and also try to join a bunch of good refactoring techniques. You can add your own technique or paste it from some website(do not forget the source, of course). All the tricks are in the /tricks folder.
+
 ### Github collaboration
